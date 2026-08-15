@@ -1,0 +1,157 @@
+┌────────────────────────────┐
+│           User             │
+├────────────────────────────┤
+│ id (PK)                    │
+│ username                   │
+│ first_name                 │
+│ last_name                  │
+│ email                      │
+│ phone                      │
+│ address                    │
+│ role                       │
+│ is_active                  │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│         Customer           │
+├────────────────────────────┤
+│ id (PK)                    │
+│ name                       │
+│ email                      │
+│ phone                      │
+│ gst_number                 │
+│ address                    │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│         Category           │
+├────────────────────────────┤
+│ id (PK)                    │
+│ name                       │
+│ description                │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│          Product           │
+├────────────────────────────┤
+│ id (PK)                    │
+│ category_id (FK)           │
+│ name                       │
+│ barcode                    │
+│ description                │
+│ price                      │
+│ gst                        │
+│ status                     │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│         Inventory          │
+├────────────────────────────┤
+│ id (PK)                    │
+│ product_id (FK)            │
+│ quantity                   │
+│ transaction_type           │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│          Invoice           │
+├────────────────────────────┤
+│ id (PK)                    │
+│ customer_id (FK)           │
+│ invoice_number             │
+│ invoice_date               │
+│ subtotal                   │
+│ gst                        │
+│ discount                   │
+│ grand_total                │
+│ status                     │
+│ created_by (FK User)       │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│        InvoiceItem         │
+├────────────────────────────┤
+│ id (PK)                    │
+│ invoice_id (FK)            │
+│ product_id (FK)            │
+│ quantity                   │
+│ price                      │
+│ gst                        │
+│ total                      │
+└────────────────────────────┘
+
+
+┌────────────────────────────┐
+│          Payment           │
+├────────────────────────────┤
+│ id (PK)                    │
+│ invoice_id (FK)            │
+│ payment_mode               │
+│ amount                     │
+│ transaction_id             │
+│ status                     │
+│ payment_date               │
+│ created_at                 │
+│ updated_at                 │
+└────────────────────────────┘
+
+Relationships
+User
+ │
+ │ (1)
+ │
+ └──────────────┐
+                │
+                ▼
+            Invoice
+                │
+                │ (Many)
+                ▼
+          InvoiceItem
+                │
+                │
+                ▼
+            Product
+                │
+                │
+                ▼
+            Category
+
+
+Customer
+    │
+    │ (1)
+    ▼
+ Invoice
+
+
+Product
+    │
+    │ (1)
+    ▼
+Inventory
+
+
+Invoice
+    │
+    │ (1)
+    ▼
+Payment
